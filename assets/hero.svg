@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-label="Live Stream Runbook + Clip Miner">
+  <rect width="1200" height="420" fill="#0b1220"/>
+  <rect x="48" y="48" width="520" height="324" rx="18" fill="#ffffff"/>
+  <rect x="632" y="48" width="520" height="324" rx="18" fill="#ffffff"/>
+  <circle cx="92" cy="96" r="11" fill="#e11d48"/>
+  <text x="116" y="104" font-family="system-ui,sans-serif" font-size="24" font-weight="800" fill="#0f172a">BEFORE: RUNBOOK</text>
+  <text x="116" y="104" font-family="system-ui,sans-serif" font-size="24" font-weight="800" fill="#0f172a"></text>
+  <g font-family="ui-monospace,monospace" font-size="19" fill="#334155">
+    <text x="84" y="150">0:00  Cold open &amp; welcome</text>
+    <text x="84" y="190">0:15  Deep dive: the evidence</text>
+    <text x="84" y="230">0:40  Guest Q&amp;A</text>
+    <text x="84" y="270">1:15  Sponsor break</text>
+    <text x="84" y="310">1:20  Wrap-up &amp; teaser</text>
+  </g>
+  <rect x="84" y="328" width="448" height="6" rx="3" fill="#e2e8f0"/>
+  <rect x="84" y="328" width="448" height="6" rx="3" fill="#e11d48"/>
+  <text x="676" y="104" font-family="system-ui,sans-serif" font-size="24" font-weight="800" fill="#0f172a">✂ AFTER: CLIP MINER</text>
+  <polyline points="676,320 736,300 796,312 856,290 916,140 976,300 1036,306 1096,292" fill="none" stroke="#e11d48" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="916" cy="140" r="9" fill="#e11d48"/>
+  <text x="856" y="120" font-family="ui-monospace,monospace" font-size="19" font-weight="700" fill="#0f172a">#1 · 0:42:16 · 6.8×</text>
+  <g font-family="system-ui,sans-serif" font-size="16" fill="#64748b">
+    <text x="676" y="352">chat velocity · questions · hype</text>
+  </g>
+  <text x="600" y="404" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" fill="#94a3b8">Plan the stream. Mine the clips. Free, in your browser.</text>
+</svg>

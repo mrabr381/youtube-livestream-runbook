@@ -1,0 +1,7 @@
+{
+  "name": "youtube-livestream-runbook",
+  "version": "1.0.0",
+  "description": "Livestream runbook + clip miner: run-of-show, title/description pack, pinned chat prompts, moderation wordlist, pre-live checklist, and chat-log clip candidates — free, in your browser.",
+  "license": "MIT",
+  "scripts": { "test": "node --test tests/runbook.test.js" }
+}

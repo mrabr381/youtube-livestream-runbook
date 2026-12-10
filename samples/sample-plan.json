@@ -1,0 +1,47 @@
+{
+  "topic": "The Vanished Village of Ashcombe",
+  "titleDraft": "The Village That Vanished Overnight — History Q&A LIVE",
+  "plannedMinutes": 90,
+  "guests": [
+    "Dr. Elena Marsh"
+  ],
+  "sponsor": "Northlight VPN",
+  "cta": "Enjoying this? Join the free newsletter for one forgotten-history story every Sunday.",
+  "segments": [
+    {
+      "name": "Cold open & welcome",
+      "minutes": 5,
+      "kind": "content"
+    },
+    {
+      "name": "Tonight's mystery: Ashcombe",
+      "minutes": 10,
+      "kind": "content"
+    },
+    {
+      "name": "Deep dive: the evidence",
+      "minutes": 25,
+      "kind": "content"
+    },
+    {
+      "name": "Guest Q&A with Dr. Elena Marsh",
+      "minutes": 20,
+      "kind": "guest"
+    },
+    {
+      "name": "Chat questions",
+      "minutes": 15,
+      "kind": "qa"
+    },
+    {
+      "name": "Sponsor break & newsletter",
+      "minutes": 5,
+      "kind": "sponsor"
+    },
+    {
+      "name": "Wrap-up & next stream teaser",
+      "minutes": 10,
+      "kind": "cta"
+    }
+  ]
+}

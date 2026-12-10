@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Stream Runbook + Clip Miner — Plan the Stream, Mine the Clips</title>
+<meta name="description" content="Build a livestream run-of-show with title pack, pinned chat prompts, moderation wordlist and pre-live checklist — then mine your chat log for clip-worthy moments. Free, in your browser — nothing uploaded.">
+<style>
+  *{box-sizing:border-box}
+  html,body{max-width:100%;overflow-x:hidden}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1220;color:#111827}
+  header{background:#0b1220;color:#fff;padding:22px 20px 14px}
+  header h1{margin:0;font-size:25px}
+  header h1 span{color:#f43f5e}
+  header p{margin:7px 0 0;color:#cbd5e1;max-width:800px;line-height:1.55}
+  .live-dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#f43f5e;margin-right:7px;vertical-align:baseline}
+  main{max-width:1280px;margin:0 auto;padding:16px 20px 8px}
+  main>*{min-width:0}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+  .tabs button{background:#1e293b;color:#e2e8f0;border:1px solid #334155}
+  .tabs button.active{background:#f43f5e;color:#fff;border-color:#f43f5e}
+  .cols{display:grid;grid-template-columns:minmax(300px,430px) minmax(0,1fr);gap:20px;align-items:start}
+  .cols>*{min-width:0}
+  @media(max-width:920px){.cols{grid-template-columns:minmax(0,1fr)}}
+  .panel{background:#fff;border-radius:12px;padding:18px;margin-bottom:20px}
+  .panel h2{margin:0 0 6px;font-size:18px}
+  .panel h3{margin:18px 0 6px;font-size:15px}
+  label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+  input,select,textarea{width:100%;min-width:0;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff}
+  textarea{resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .row>*{min-width:0}
+  button{cursor:pointer;border:0;border-radius:8px;padding:10px 14px;font:inherit;font-weight:600}
+  .btn-primary{background:#e11d48;color:#fff}
+  .btn-dark{background:#0f172a;color:#fff}
+  .btn-ghost{background:#e5e7eb;color:#111827}
+  .btn-danger{background:#fee2e2;color:#991b1b;padding:6px 8px;font-size:13px}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .hint{font-size:13px;color:#475569;line-height:1.5}
+  .formula{background:#fff1f2;border:1px solid #fecdd3;border-radius:8px;padding:12px;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+  /* segments */
+  .seg{display:grid;grid-template-columns:minmax(0,1fr) 74px 104px 34px;gap:7px;margin:8px 0;align-items:center}
+  .seg>*{min-width:0}
+  .seg input,.seg select{padding:8px 7px;font-size:13px}
+  .seg-head{display:grid;grid-template-columns:minmax(0,1fr) 74px 104px 34px;gap:7px;font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.04em}
+  /* run of show */
+  .ros-status{border-radius:8px;padding:10px 12px;font-size:14px;font-weight:600;margin:10px 0}
+  .ros-exact{background:#dcfce7;color:#166534}
+  .ros-over{background:#fee2e2;color:#991b1b}
+  .ros-under{background:#fef9c3;color:#854d0e}
+  .table-wrap{overflow-x:auto;max-width:100%}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid #e5e7eb;padding:8px 6px;text-align:left;vertical-align:top}
+  th{background:#f8fafc}
+  .clock{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+  .kind{display:inline-block;background:#0f172a;color:#fff;border-radius:6px;padding:1px 8px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+  .kind-sponsor{background:#b45309}.kind-guest{background:#0e7490}.kind-qa{background:#15803d}.kind-cta{background:#7c3aed}.kind-break{background:#64748b}
+  .box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:14px}
+  .prompt{border:1px solid #e2e8f0;border-radius:10px;padding:11px 13px;margin:9px 0;font-size:14px;line-height:1.5}
+  .prompt .when{font-weight:700;color:#e11d48}
+  ul.check{list-style:none;padding:0;margin:8px 0}
+  ul.check li{padding:8px 0 8px 30px;position:relative;line-height:1.5;border-bottom:1px solid #f1f5f9;font-size:14px}
+  ul.check li input{position:absolute;left:2px;top:11px;width:16px;height:16px}
+  ul.check li.done{color:#94a3b8;text-decoration:line-through}
+  .wl-cat{font-weight:700;margin:14px 0 5px;font-size:14px}
+  .wl-terms{display:flex;flex-wrap:wrap;gap:6px}
+  .wl-terms span{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:999px;padding:3px 10px;font-size:13px}
+  /* clip miner */
+  .moment{border:2px solid #e2e8f0;border-radius:12px;padding:15px;margin:12px 0}
+  .moment.top{border-color:#e11d48;background:#fff7f8}
+  .moment .m-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+  .rank{font-size:24px;font-weight:800;color:#e11d48}
+  .m-ts{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+  .m-score{margin-left:auto;font-weight:700;background:#0f172a;color:#fff;border-radius:8px;padding:3px 10px;font-size:13px;white-space:nowrap}
+  .moment h3{margin:8px 0 4px;font-size:16px}
+  .moment p{margin:5px 0;line-height:1.55;font-size:14px}
+  .m-stats{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}
+  .m-stats span{background:#f1f5f9;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600}
+  .m-sample{background:#0f172a;color:#e2e8f0;border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:9px}
+  .honest{background:#fef9c3;border:1px solid #fde68a;border-radius:10px;padding:14px;font-size:14.5px;line-height:1.6}
+  .hidden{display:none}
+  footer.site-footer{max-width:1280px;margin:0 auto 30px;padding:0 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;text-align:center}
+  footer.site-footer a.star-link{color:#f43f5e;font-weight:600;text-decoration:none;font-size:15px}
+  footer.site-footer img{display:block}
+  @media(max-width:640px){
+    main{padding:12px}
+    .panel{padding:14px}
+    .row{grid-template-columns:1fr}
+    header h1{font-size:21px}
+    .seg,.seg-head{grid-template-columns:minmax(0,1fr) 62px 92px 32px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="live-dot"></span>Live Stream <span>Runbook + Clip Miner</span></h1>
+  <p>Plan the stream before you go live — run-of-show, title pack, pinned chat prompts, moderation wordlist, checklist. Then paste the chat log afterwards and mine the moments worth clipping. Free, runs in your browser — nothing is uploaded.</p>
+</header>
+
+<main>
+  <div class="tabs" role="tablist">
+    <button id="tab-pre" class="active">📋 Pre-live runbook</button>
+    <button id="tab-post">✂️ Post-live clip miner</button>
+  </div>
+
+  <!-- ============ PRE-LIVE ============ -->
+  <section id="view-pre">
+    <div class="cols">
+      <div class="panel">
+        <h2>Your stream plan</h2>
+        <p class="hint">Sample preloaded: a 90-minute history Q&amp;A. Edit anything — the runbook updates as you type.</p>
+        <label for="f-topic">Stream topic</label>
+        <input id="f-topic">
+        <label for="f-title">Title draft (optional)</label>
+        <input id="f-title">
+        <div class="row">
+          <div>
+            <label for="f-planned">Planned duration (minutes)</label>
+            <input id="f-planned" type="number" min="5" step="5">
+          </div>
+          <div>
+            <label for="f-guests">Guest names (comma separated)</label>
+            <input id="f-guests">
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="f-sponsor">Sponsor (optional)</label>
+            <input id="f-sponsor">
+          </div>
+          <div>
+            <label for="f-cta">Call to action (optional)</label>
+            <input id="f-cta">
+          </div>
+        </div>
+        <h3>Segments</h3>
+        <div class="seg-head"><span>Segment</span><span>Minutes</span><span>Kind</span><span></span></div>
+        <div id="segments"></div>
+        <div class="actions">
+          <button class="btn-ghost" id="add-seg">+ Add segment</button>
+          <button class="btn-dark" id="load-sample-plan">↺ Reload sample plan</button>
+        </div>
+        <div class="formula" style="margin-top:16px">
+          <strong>How the clock works:</strong> segment start times are cumulative — change any segment's minutes and every later clock time shifts. If segments total more than your planned duration, the runbook flags the overrun so you can trim before going live, not during.
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <h2>Run of show</h2>
+          <div id="ros-status" class="ros-status ros-exact"></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Clock</th><th>Segment</th><th>Kind</th><th>Length</th></tr></thead>
+              <tbody id="ros-body"></tbody>
+            </table>
+          </div>
+          <h3>Title options</h3>
+          <div class="box" id="titles-box"></div>
+          <h3>Description pack (chapters included)</h3>
+          <div class="box" id="desc-box"></div>
+          <div class="actions"><button class="btn-primary" id="copy-desc">Copy description</button></div>
+        </div>
+
+        <div class="panel">
+          <h2>Pinned chat prompts</h2>
+          <p class="hint">Post each prompt when its segment starts — it tells chat what to do next.</p>
+          <div id="prompts"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Pre-live checklist</h2>
+          <ul class="check" id="checklist"></ul>
+        </div>
+
+        <div class="panel">
+          <h2>Moderation wordlist</h2>
+          <p class="hint">A starter list by category — <strong>review and expand it for your community before use</strong>. Copy it into your chat tools, or download the plain-text version (one term per line, categories as <code>#</code> headers).</p>
+          <div id="wordlist"></div>
+          <div class="actions">
+            <button class="btn-primary" id="copy-wordlist">Copy wordlist</button>
+            <button class="btn-ghost" id="download-wordlist">Download .txt</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ POST-LIVE ============ -->
+  <section id="view-post" class="hidden">
+    <div class="cols">
+      <div class="panel">
+        <h2>Chat log</h2>
+        <p class="hint">Paste your chat log — either <code>HH:MM:SS user: message</code> lines or CSV <code>timestamp,user,message</code>. Sample preloaded: 287 messages from the sample stream, with a planted spike at <strong>00:42:10</strong>.</p>
+        <label for="chatlog">Chat log</label>
+        <textarea id="chatlog" rows="16" spellcheck="false"></textarea>
+        <div class="actions">
+          <button class="btn-primary" id="mine">✂️ Mine clip moments</button>
+          <button class="btn-dark" id="load-sample-chat">↺ Sample chat</button>
+          <button class="btn-ghost" id="load-flat-chat">Flat chat (honesty test)</button>
+        </div>
+        <p class="hint" id="parse-info"></p>
+        <div class="formula">
+          <strong>How scoring works:</strong> the log is scanned in 90-second windows (30s step). Each window scores <em>2 × velocity ratio + 0.6 × questions + 0.5 × hype messages</em>, where velocity ratio = messages/min in the window ÷ the stream's overall baseline. Hype = ALL-CAPS, keywords like “clip”/“wow”, or emoji bursts. A window only becomes a candidate at ≥1.8× baseline with ≥8 messages — so a flat chat honestly returns “no strong moments”. Scores are a heuristic for where to look, not proof a clip will perform.
+        </div>
+        <label for="f-next">Next stream teaser (for the recap)</label>
+        <input id="f-next" value="Friday 7pm — The Sealed Well: what the excavation found">
+      </div>
+
+      <div>
+        <div class="panel">
+          <h2>Clip candidates</h2>
+          <p class="hint" id="mine-summary"></p>
+          <div id="moments"></div>
+        </div>
+        <div class="panel">
+          <h2>Recap post draft</h2>
+          <div class="box" id="recap-box"></div>
+          <div class="actions"><button class="btn-primary" id="copy-recap">Copy recap</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <a class="star-link" href="https://github.com/mrabr381/youtube-livestream-runbook">⭐ Star on GitHub</a>
+  <a href="https://www.buymeacoffee.com/muhammadabubakar"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?logo=buy-me-a-coffee&logoColor=black" alt="Buy Me a Coffee"></a>
+  <span style="color:#94a3b8;font-size:13px">Free &amp; open source (MIT) · runs locally · sample stream is fictional</span>
+</footer>
+
+<script src="runbook.js"></script>
+<script src="samples-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
